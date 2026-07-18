@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Praveen Talks</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <header class="header">
+            <div class="lang-bar">
+                <button class="lang-btn active" data-lang="te">తెలుగు</button>
+                <button class="lang-btn" data-lang="hi">हिन्दी</button>
+                <button class="lang-btn" data-lang="en">English</button>
+            </div>
+            <div class="channel-info">
+                <div class="avatar">PT</div>
+                <div>
+                    <h1 data-i18n="channelName">Praveen Talks</h1>
+                    <p class="sub-info" id="subInfo">27.1K subscribers · 891 videos</p>
+                </div>
+            </div>
+            <p class="description" data-i18n="channelDesc">మీ Journey Partner 🚌 - APSRTC, TGSRTC బస్సుల సమాచారం, రూట్ వివరాలు, టికెట్ ధరలు, రియల్ ట్రావెల్ రివ్యూలు</p>
+            <div class="social-links">
+                <a href="https://www.youtube.com/@PraveenTalks1" target="_blank" class="social-btn youtube" title="YouTube">▶</a>
+                <span class="social-btn disabled" title="Instagram (No Active)">📷</span>
+            </div>
+            <div class="nav-tabs">
+                <button class="tab active" data-page="videos" data-i18n="tabVideos">Videos</button>
+                <button class="tab" data-page="analytics" data-i18n="tabAnalytics">Analytics</button>
+                <button class="tab" data-page="journey" data-i18n="tabJourney">Journey</button>
+            </div>
+        </header>
+
+        <main>
+            <section id="page-videos" class="page active">
+                <div class="filter-bar">
+                    <button class="filter-btn active" data-filter="all" data-i18n="all">All</button>
+                    <button class="filter-btn" data-filter="today" data-i18n="today">Today</button>
+                    <button class="filter-btn" data-filter="week" data-i18n="week">Week</button>
+                    <button class="filter-btn" data-filter="month" data-i18n="month">Month</button>
+                    <button class="filter-btn" data-filter="year" data-i18n="year">Year</button>
+                </div>
+                <div class="search-row">
+                    <input type="text" id="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search videos..." />
+                    <select id="sortBy">
+                        <option value="newest" data-i18n="newest">Newest</option>
+                        <option value="oldest" data-i18n="oldest">Oldest</option>
+                        <option value="views" data-i18n="mostViewed">Most Viewed</option>
+                        <option value="likes" data-i18n="mostLiked">Most Liked</option>
+                    </select>
+                </div>
+                <div class="stats-bar" id="statsBar"></div>
+                <div id="videoGrid" class="video-grid"></div>
+            </section>
+
+            <section id="page-analytics" class="page">
+                <div class="analytics-container">
+                    <h2 data-i18n="channelAnalytics">Channel Analytics</h2>
+                    <div class="analytics-cards">
+                        <div class="card">
+                            <span class="card-label" data-i18n="totalViews">Total Views</span>
+                            <span class="card-value" id="totalViews">0</span>
+                        </div>
+                        <div class="card">
+                            <span class="card-label" data-i18n="totalLikes">Total Likes</span>
+                            <span class="card-value" id="totalLikes">0</span>
+                        </div>
+                        <div class="card">
+                            <span class="card-label" data-i18n="avgViews">Avg Views</span>
+                            <span class="card-value" id="avgViews">0</span>
+                        </div>
+                        <div class="card">
+                            <span class="card-label" data-i18n="engagement">Engagement</span>
+                            <span class="card-value" id="engagementRate">0%</span>
+                        </div>
+                        <div class="card">
+                            <span class="card-label" data-i18n="uploads">Uploads</span>
+                            <span class="card-value" id="totalVideos">0</span>
+                        </div>
+                        <div class="card">
+                            <span class="card-label" data-i18n="bestViews">Best Views</span>
+                            <span class="card-value" id="bestViews">0</span>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <h3 data-i18n="top10">Top 10 Most Viewed</h3>
+                        <div id="topVideos" class="top-list"></div>
+                    </div>
+
+                    <div class="chart-container">
+                        <h3 data-i18n="viewsOverTime">Views Over Time</h3>
+                        <div id="viewsChart" class="chart"></div>
+                        <div class="trend-badge" id="viewsTrend"></div>
+                    </div>
+
+                    <div class="chart-container">
+                        <h3 data-i18n="monthlyUploads">Monthly Uploads</h3>
+                        <div id="monthlyChart" class="chart"></div>
+                    </div>
+
+                    <div class="chart-container">
+                        <h3 data-i18n="viewsDist">Views Distribution</h3>
+                        <div id="distChart" class="chart"></div>
+                    </div>
+
+                    <div class="chart-container">
+                        <h3 data-i18n="uploadDay">Upload Day of Week</h3>
+                        <div id="dayChart" class="chart"></div>
+                    </div>
+
+                    <div class="chart-container">
+                        <h3 data-i18n="durationPerf">Duration vs Performance</h3>
+                        <div id="durationChart" class="chart"></div>
+                    </div>
+
+                    <div class="chart-container">
+                        <h3 data-i18n="growthRate">Growth Rate (Month over Month)</h3>
+                        <div id="growthChart" class="chart"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="page-journey" class="page">
+                <div class="inspire-container">
+                    <div class="inspire-card">
+                        <h2 data-i18n="journeyTitle">మీ Journey Partner 🚌</h2>
+                        <p class="inspire-msg" data-i18n="journeyMsg">"మన channel లో regular గా Bus Timings, Ticket Fares, Route Details, and Real Bus Journey Reviews upload చేస్తాం"</p>
+                        <p class="inspire-detail" data-i18n="journeyDetail">APSRTC, TGSRTC, Super Luxury, Express, Pallevelugu, AC & Non AC buses గురించి complete information మరియు genuine experience vlogs ఇవ్వబడతాయి. Long distance bus journeys, Timings & fare details, Route explanation, Travel guidance from Kurnool & other cities, Bus review & passenger experience. Travel చేయడానికి ముందు correct information కావాలంటే మా channel ని subscribe చేసుకోండి.</p>
+                        <div class="inspire-stats" id="inspireStats">
+                            <div>
+                                <span class="big-num" id="inspireVideos">891</span>
+                                <span data-i18n="videosUploaded">Videos Uploaded</span>
+                            </div>
+                            <div>
+                                <span class="big-num" id="inspireViews">3.3M+</span>
+                                <span data-i18n="totalViewsLabel">Total Views</span>
+                            </div>
+                            <div>
+                                <span class="big-num" id="inspireLikes">55K+</span>
+                                <span data-i18n="totalLikesLabel">Total Likes</span>
+                            </div>
+                        </div>
+                        <blockquote data-i18n="journeyQuote">"Travel Smart ✨ Travel Safe ✨ Stay Updated"</blockquote>
+                    </div>
+                    <div class="contact-card">
+                        <h3 data-i18n="contact">Contact</h3>
+                        <p data-i18n="contactPromo">Promotion & Issues: mattepraveenkumar123@gmail.com</p>
+                        <hr>
+                        <p data-i18n="developer"><strong>Developed by:</strong> Ikbhal</p>
+                        <p>📧 <a href="mailto:theikbhal@gmail.com">theikbhal@gmail.com</a></p>
+                        <p>📱 <a href="https://wa.me/919901014560" target="_blank">+91 9901014560</a></p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-social">
+                <a href="https://www.youtube.com/@PraveenTalks1" target="_blank" title="YouTube">▶ YouTube</a>
+            </div>
+            <p data-i18n="footerDev">Developed by <strong>IkBhal</strong> · <a href="mailto:theikbhal@gmail.com">theikbhal@gmail.com</a> · <a href="https://wa.me/919901014560">+91 9901014560</a></p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
